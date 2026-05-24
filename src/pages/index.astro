@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Button from '../components/Button.astro';
 import EmailSignup from '../components/EmailSignup.astro';
+import ContactForm from '../components/ContactForm.astro';
 ---
 <BaseLayout title="The Vine Club" description="Where women grow together. A community and mastermind for women building real businesses.">
   <Hero />
@@ -39,5 +40,11 @@ import EmailSignup from '../components/EmailSignup.astro';
       Consider this your official invitation to stay connected. We only send emails you'll love to see in your inbox.
     </p>
     <EmailSignup />
+  </section>
+
+  <section class="max-w-3xl mx-auto px-6 py-24 text-center border-t border-neutral-100">
+    <Eyebrow>Contact</Eyebrow>
+    <h2 class="font-serif text-3xl md:text-4xl leading-snug mt-5 mb-7">Have a question?</h2>
+    <ContactForm />
   </section>
 </BaseLayout>

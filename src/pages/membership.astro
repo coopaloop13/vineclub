@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Button from '../components/Button.astro';
+import ContactForm from '../components/ContactForm.astro';
 
 const MEMBERSHIP_URL = 'https://thevineclub.systeme.io/foundingmembers';
 ---
@@ -44,6 +45,12 @@ const MEMBERSHIP_URL = 'https://thevineclub.systeme.io/foundingmembers';
 
     <div class="text-center pt-4">
       <Button href={MEMBERSHIP_URL} external>Become a member</Button>
+    </div>
+
+    <div class="border-t border-neutral-100 mt-16 pt-16">
+      <Eyebrow>Questions?</Eyebrow>
+      <h2 class="font-serif text-3xl mt-3 mb-7">Drop us a line.</h2>
+      <ContactForm />
     </div>
   </section>
 </BaseLayout>
