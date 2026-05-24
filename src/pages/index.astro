@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Button from '../components/Button.astro';
-// import EmailSignup from '../components/EmailSignup.astro';
+import EmailSignup from '../components/EmailSignup.astro';
 ---
 <BaseLayout title="The Vine Club" description="Where women grow together. A community and mastermind for women building real businesses.">
   <Hero />
@@ -38,6 +38,6 @@ import Button from '../components/Button.astro';
     <p class="text-neutral-700 leading-relaxed mb-7">
       Consider this your official invitation to stay connected. We only send emails you'll love to see in your inbox.
     </p>
-    <p class="text-quiet text-sm">[ email signup — Task 12 ]</p>
+    <EmailSignup />
   </section>
 </BaseLayout>

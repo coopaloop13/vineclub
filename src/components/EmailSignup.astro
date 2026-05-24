@@ -1,0 +1,61 @@
+---
+const endpoint = import.meta.env.PUBLIC_SYSTEME_FORM_ENDPOINT ?? '';
+---
+<form class="email-signup max-w-md mx-auto" data-endpoint={endpoint}>
+  <div class="grid sm:grid-cols-2 gap-3 mb-3">
+    <input
+      name="first_name"
+      placeholder="First name"
+      required
+      class="border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-ink"
+    />
+    <input
+      name="last_name"
+      placeholder="Last name"
+      required
+      class="border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-ink"
+    />
+  </div>
+  <input
+    type="email"
+    name="email"
+    placeholder="Email address"
+    required
+    class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-ink mb-3"
+  />
+  <button
+    type="submit"
+    class="w-full bg-ink text-white py-3.5 text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-ink/90 transition-colors"
+  >Subscribe</button>
+  <p class="signup-message text-sm mt-3 hidden"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.email-signup').forEach((form) => {
+    const endpoint = form.dataset.endpoint;
+    const message = form.querySelector<HTMLParagraphElement>('.signup-message')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      message.classList.add('hidden');
+
+      if (!endpoint) {
+        message.textContent = 'Signup is being set up. Email hi@inthevineclub.com to subscribe.';
+        message.className = 'signup-message text-sm mt-3 text-quiet';
+        return;
+      }
+
+      const data = new FormData(form);
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        message.textContent = "You're in. Watch your inbox.";
+        message.className = 'signup-message text-sm mt-3 text-ink';
+      } catch {
+        message.textContent = 'Something went wrong. Try again or email hi@inthevineclub.com.';
+        message.className = 'signup-message text-sm mt-3 text-red-700';
+      }
+    });
+  });
+</script>
