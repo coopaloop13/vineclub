@@ -1,0 +1,18 @@
+---
+import { navLinks } from '../lib/nav-links';
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-neutral-100 mt-24">
+  <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row gap-8 md:items-end justify-between">
+    <div>
+      <div class="font-serif italic text-[22px] font-medium">the vine club</div>
+      <p class="text-sm text-quiet mt-1">where women grow together</p>
+    </div>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[12px] uppercase tracking-[0.14em]">
+      {navLinks.map(({ href, label }) => (
+        <li><a href={href} class="text-ink/80 hover:text-ink">{label}</a></li>
+      ))}
+    </ul>
+    <p class="text-xs text-quiet">&copy; {year} The Vine Club</p>
+  </div>
+</footer>
