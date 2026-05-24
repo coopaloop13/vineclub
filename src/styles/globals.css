@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/playfair-display/index.css";
+
+@theme {
+  --color-ink: #181818;
+  --color-canvas: #ffffff;
+  --color-sand: #c9b89a;
+  --color-quiet: #888888;
+
+  --font-serif: "Playfair Display Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
+
+  --tracking-eyebrow: 0.2em;
+  --tracking-button: 0.18em;
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
