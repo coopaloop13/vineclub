@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Button from '../components/Button.astro';
+
+const MASTERMIND_URL = 'https://thevineclub.systeme.io/foundingmembers'; // TODO(content): replace with mastermind-specific URL when ready
+---
+<BaseLayout title="Mastermind — The Vine Masters" description="The Vine Masters is a cohort-based mastermind for women building real businesses.">
+  <section class="max-w-3xl mx-auto px-6 py-24">
+    <Eyebrow>The Mastermind</Eyebrow>
+    <h1 class="font-serif text-4xl md:text-5xl leading-tight mt-5 mb-7">
+      The Vine Masters
+    </h1>
+    <p class="text-xl text-neutral-700 leading-relaxed mb-12">
+      Our mastermind was too good, so we built a brand new membership to allow more women to experience the magic. The Vine Masters is the original — small, cohort-based, deeply focused.
+    </p>
+
+    <div class="prose prose-neutral max-w-none text-[17px] leading-[1.7]">
+      <p class="text-quiet text-sm">
+        <em>TODO(content): drop in cohort details — duration, format, application window, price.</em>
+      </p>
+    </div>
+
+    <div class="text-center pt-12">
+      <Button href={MASTERMIND_URL} external>Apply for the next round</Button>
+    </div>
+  </section>
+</BaseLayout>
