@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isAuthorizedAccount, REQUIRED_EMAIL } from './check-cf-account.mjs';
+import { isAuthorizedAccount, isAuthorizedAccountId, REQUIRED_EMAIL } from './check-cf-account.mjs';
 
 describe('isAuthorizedAccount', () => {
   it('accepts whoami output containing the required email', () => {
@@ -29,5 +29,25 @@ describe('isAuthorizedAccount', () => {
 
   it('exposes the required email so callers can show it in errors', () => {
     expect(REQUIRED_EMAIL).toBe('joshuarcooper@gmail.com');
+  });
+});
+
+describe('isAuthorizedAccountId', () => {
+  it('matches identical account IDs', () => {
+    expect(isAuthorizedAccountId('abc123', 'abc123')).toBe(true);
+  });
+
+  it('matches case-insensitively and trims whitespace', () => {
+    expect(isAuthorizedAccountId(' ABC123 ', 'abc123')).toBe(true);
+  });
+
+  it('rejects mismatched IDs', () => {
+    expect(isAuthorizedAccountId('abc123', 'xyz789')).toBe(false);
+  });
+
+  it('rejects when either side is empty', () => {
+    expect(isAuthorizedAccountId('', 'abc123')).toBe(false);
+    expect(isAuthorizedAccountId('abc123', '')).toBe(false);
+    expect(isAuthorizedAccountId('', '')).toBe(false);
   });
 });

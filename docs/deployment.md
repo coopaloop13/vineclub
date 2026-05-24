@@ -6,14 +6,26 @@ The `scripts/check-cf-account.mjs` guard runs:
 1. Locally on every `npm run deploy` (via the `predeploy` script).
 2. In CI before any `wrangler pages deploy` invocation.
 
-If the active wrangler session is for a different account, both paths abort with a clear message.
+It accepts the deploy if EITHER:
+- `npx wrangler whoami` reports the email `joshuarcooper@gmail.com`, OR
+- `CLOUDFLARE_ACCOUNT_ID` matches `EXPECTED_CLOUDFLARE_ACCOUNT_ID`.
 
-## GitHub secrets required
+The fallback (account-ID match) exists because some Cloudflare API tokens omit the email from `wrangler whoami` output unless they carry the **User → User Details → Read** permission scope. CI typically uses minimum-scope tokens, so the account-ID fallback is the more reliable check there.
+
+## GitHub setup
+
+### Secrets (Settings → Secrets and variables → Actions → Secrets)
 
 | Secret | How to get it |
 |---|---|
-| `CLOUDFLARE_API_TOKEN` | Create at https://dash.cloudflare.com/profile/api-tokens **while logged in as `joshuarcooper@gmail.com`**. Use the "Edit Cloudflare Workers" template; scope to the right account. |
+| `CLOUDFLARE_API_TOKEN` | Create at https://dash.cloudflare.com/profile/api-tokens **while logged in as `joshuarcooper@gmail.com`**. Use the "Edit Cloudflare Workers" template, scope it to the right account. Optionally add the **User → User Details → Read** permission if you want the email-based check to also pass in CI (not required — the account-ID fallback covers it). |
 | `CLOUDFLARE_ACCOUNT_ID` | Found on the right sidebar of any page in the Cloudflare dashboard for `joshuarcooper@gmail.com`. |
+
+### Variables (Settings → Secrets and variables → Actions → Variables)
+
+| Variable | Purpose |
+|---|---|
+| `EXPECTED_CLOUDFLARE_ACCOUNT_ID` | The same account ID as `CLOUDFLARE_ACCOUNT_ID`. Stored as a non-secret variable so the guard can compare against it without dumping it to logs from a secret. The guard fails the deploy if `CLOUDFLARE_ACCOUNT_ID` (the deploying account) differs from this expected value. |
 
 ## Cloudflare Pages environment variables
 
