@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Button from '../components/Button.astro';
+
+const MEMBERSHIP_URL = 'https://thevineclub.systeme.io/foundingmembers';
+---
+<BaseLayout title="Membership" description="Monthly connection, honest conversation, and the kind of community that helps you make real moves in your business.">
+  <section class="max-w-3xl mx-auto px-6 py-24">
+    <Eyebrow>The Membership</Eyebrow>
+    <h1 class="font-serif text-4xl md:text-5xl leading-tight mt-5 mb-7">
+      Monthly connection, honest conversation, and the kind of community that helps you make <em class="italic">real moves</em> in your business.
+    </h1>
+
+    <div class="grid md:grid-cols-2 gap-10 my-14">
+      <div class="border border-neutral-200 p-8">
+        <Eyebrow>Founding Members</Eyebrow>
+        <div class="font-serif text-3xl mt-4 mb-2">$79<span class="text-base text-quiet">/mo</span></div>
+        <p class="text-sm text-quiet">First 30 members only</p>
+      </div>
+      <div class="border border-neutral-200 p-8">
+        <Eyebrow>Standard</Eyebrow>
+        <div class="font-serif text-3xl mt-4 mb-2">$97<span class="text-base text-quiet">/mo</span></div>
+        <p class="text-sm text-quiet">After founding spots fill</p>
+      </div>
+    </div>
+
+    <h2 class="font-serif text-2xl mb-4">Included for every member</h2>
+    <ul class="list-disc pl-6 space-y-2 text-[17px] mb-12">
+      <li>Monthly in-person lunches (second Tuesday)</li>
+      <li>Virtual training calls (fourth Tuesday)</li>
+      <li>Member directory access</li>
+      <li>Partner perks</li>
+      <li>Event pricing discounts</li>
+    </ul>
+
+    <h2 class="font-serif text-2xl mb-4">Requirements</h2>
+    <ul class="list-disc pl-6 space-y-2 text-[17px] mb-12">
+      <li>12-month commitment (non-refundable, non-pausable)</li>
+      <li>Established business ownership</li>
+      <li>Monthly attendance at in-person gatherings</li>
+      <li>Participation in virtual training calls</li>
+    </ul>
+
+    <div class="text-center pt-4">
+      <Button href={MEMBERSHIP_URL} external>Become a member</Button>
+    </div>
+  </section>
+</BaseLayout>
