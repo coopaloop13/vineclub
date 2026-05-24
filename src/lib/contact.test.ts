@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseContactPayload, type ContactInput } from './contact';
+import { parseContactPayload } from './contact';
 
 const valid: Record<string, string> = {
   name: 'Jane',

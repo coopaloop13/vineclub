@@ -13,7 +13,8 @@ function json(body: unknown, status = 200) {
 }
 
 export const POST: APIRoute = async ({ request, locals, clientAddress }) => {
-  // Cloudflare bindings live on locals.runtime.env in @astrojs/cloudflare
+  // Cloudflare bindings live on locals.runtime.env at runtime; cast because
+  // Astro's auto-generated `App.Locals` interface doesn't expose them here.
   const env = (locals as any)?.runtime?.env ?? import.meta.env;
 
   let body: Record<string, unknown>;
@@ -30,7 +31,7 @@ export const POST: APIRoute = async ({ request, locals, clientAddress }) => {
   }
 
   const turnstileToken = typeof body['cf-turnstile-response'] === 'string'
-    ? body['cf-turnstile-response'] as string
+    ? body['cf-turnstile-response']
     : '';
   const turnstileSecret = env.TURNSTILE_SECRET_KEY ?? '';
   if (turnstileSecret) {

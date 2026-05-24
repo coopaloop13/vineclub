@@ -35,7 +35,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     <textarea name="message" required rows="6" maxlength="5000" class="mt-1 w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-ink"></textarea>
   </label>
 
-  <div class="cf-turnstile mb-4" data-sitekey={turnstileSiteKey}></div>
+  {turnstileSiteKey && <div class="cf-turnstile mb-4" data-sitekey={turnstileSiteKey}></div>}
 
   <button type="submit" class="bg-ink text-white px-7 py-3.5 text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-ink/90 transition-colors">Send message</button>
   <p class="contact-message text-sm mt-3 hidden"></p>
@@ -53,10 +53,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       e.preventDefault();
       message.classList.add('hidden');
 
+      // FormData picks up the cf-turnstile-response hidden input that
+      // the Turnstile widget injects into the form, so no manual extraction.
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
-      const tsField = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
-      if (tsField) payload['cf-turnstile-response'] = tsField.value;
 
       try {
         const res = await fetch('/api/contact', {
