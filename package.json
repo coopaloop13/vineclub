@@ -27,6 +27,7 @@
     "typescript": "5.9.3"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.9",
     "vitest": "2.1.9"
   }
 }
