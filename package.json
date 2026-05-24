@@ -12,11 +12,13 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^12.6.13",
     "@astrojs/mdx": "4.3.14",
     "@fontsource-variable/inter": "5.2.8",
     "@fontsource-variable/playfair-display": "5.2.8",
     "@tailwindcss/vite": "4.3.0",
     "astro": "5.18.1",
+    "resend": "^4.8.0",
     "tailwindcss": "4.3.0",
     "typescript": "5.9.3"
   },

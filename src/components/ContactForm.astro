@@ -55,6 +55,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
+      const tsField = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
+      if (tsField) payload['cf-turnstile-response'] = tsField.value;
 
       try {
         const res = await fetch('/api/contact', {
