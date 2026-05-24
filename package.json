@@ -9,7 +9,10 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "check:cf": "node scripts/check-cf-account.mjs",
+    "predeploy": "npm run check:cf && npm run test && npm run build",
+    "deploy": "npx wrangler pages deploy dist --project-name=vineclub"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.13",
