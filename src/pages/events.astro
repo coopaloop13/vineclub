@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import EventCard from '../components/EventCard.astro';
+import { getCollection } from 'astro:content';
+
+const all = await getCollection('events');
+const upcoming = all
+  .filter(e => e.data.date >= new Date())
+  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+---
+<BaseLayout title="Events" description="Upcoming Vine Club gatherings, retreats, and trainings.">
+  <section class="max-w-3xl mx-auto px-6 py-24">
+    <Eyebrow>Events</Eyebrow>
+    <h1 class="font-serif text-4xl md:text-5xl leading-tight mt-5 mb-10">
+      What's coming up.
+    </h1>
+
+    {upcoming.length === 0 ? (
+      <div class="text-center py-16 border border-dashed border-neutral-200">
+        <p class="font-serif italic text-2xl mb-3">Calendar coming soon.</p>
+        <p class="text-quiet">Want first word? Subscribe at the bottom of the homepage.</p>
+      </div>
+    ) : (
+      <div>
+        {upcoming.map(e => (
+          <EventCard
+            title={e.data.title}
+            date={e.data.date}
+            location={e.data.location}
+            registerUrl={e.data.registerUrl}
+            description={e.data.description}
+          />
+        ))}
+      </div>
+    )}
+  </section>
+</BaseLayout>

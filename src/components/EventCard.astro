@@ -1,0 +1,25 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  title: string;
+  date: Date;
+  location: string;
+  registerUrl: string;
+  description: string;
+}
+const { title, date, location, registerUrl, description } = Astro.props;
+const formatted = date.toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' });
+---
+<article class="border-b border-neutral-100 py-10 grid md:grid-cols-[180px_1fr_auto] gap-6 md:items-start">
+  <div>
+    <div class="text-quiet text-[11px] tracking-[0.2em] uppercase mb-1">Date</div>
+    <div class="font-serif text-xl">{formatted}</div>
+  </div>
+  <div>
+    <h2 class="font-serif text-2xl mb-2">{title}</h2>
+    <p class="text-quiet text-sm mb-3">{location}</p>
+    <p class="text-neutral-700 leading-relaxed">{description}</p>
+  </div>
+  <div class="md:pt-1"><Button href={registerUrl} variant="outline" external>Register</Button></div>
+</article>
