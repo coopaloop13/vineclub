@@ -1,0 +1,82 @@
+---
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+<form class="contact-form max-w-xl mx-auto" novalidate>
+  <input type="text" name="company" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+  <div class="grid sm:grid-cols-2 gap-4 mb-4">
+    <label class="block">
+      <span class="text-sm text-quiet">Name</span>
+      <input name="name" required class="mt-1 w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+    </label>
+    <label class="block">
+      <span class="text-sm text-quiet">Email</span>
+      <input type="email" name="email" required class="mt-1 w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+    </label>
+  </div>
+
+  <label class="block mb-4">
+    <span class="text-sm text-quiet">Phone (optional)</span>
+    <input name="phone" class="mt-1 w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+  </label>
+
+  <label class="block mb-4">
+    <span class="text-sm text-quiet">I'm interested in</span>
+    <select name="interest" class="mt-1 w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-ink">
+      <option value="general">General</option>
+      <option value="membership">Membership</option>
+      <option value="mastermind">Mastermind</option>
+      <option value="events">Events</option>
+    </select>
+  </label>
+
+  <label class="block mb-4">
+    <span class="text-sm text-quiet">Message</span>
+    <textarea name="message" required rows="6" maxlength="5000" class="mt-1 w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-ink"></textarea>
+  </label>
+
+  <div class="cf-turnstile mb-4" data-sitekey={turnstileSiteKey}></div>
+
+  <button type="submit" class="bg-ink text-white px-7 py-3.5 text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-ink/90 transition-colors">Send message</button>
+  <p class="contact-message text-sm mt-3 hidden"></p>
+</form>
+
+{turnstileSiteKey && (
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+)}
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.contact-form').forEach((form) => {
+    const message = form.querySelector<HTMLParagraphElement>('.contact-message')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      message.classList.add('hidden');
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (res.ok) {
+          form.reset();
+          (window as any).turnstile?.reset();
+          message.textContent = "Thanks — we'll be in touch soon.";
+          message.className = 'contact-message text-sm mt-3 text-ink';
+        } else {
+          const body = await res.json().catch(() => ({}));
+          message.textContent = body.error ?? 'Something went wrong. Email hi@inthevineclub.com instead.';
+          message.className = 'contact-message text-sm mt-3 text-red-700';
+        }
+      } catch {
+        message.textContent = 'Network error. Email hi@inthevineclub.com instead.';
+        message.className = 'contact-message text-sm mt-3 text-red-700';
+      }
+    });
+  });
+</script>
