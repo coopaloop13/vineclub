@@ -1,0 +1,17 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'outline';
+  external?: boolean;
+}
+const { href, variant = 'primary', external = false } = Astro.props;
+const base = 'inline-block px-7 py-3.5 text-[11px] tracking-[0.2em] uppercase font-medium no-underline transition-colors';
+const styles = variant === 'primary'
+  ? 'bg-ink text-white hover:bg-ink/90'
+  : 'border border-ink text-ink hover:bg-ink hover:text-white';
+const rel = external ? 'noopener noreferrer' : undefined;
+const target = external ? '_blank' : undefined;
+---
+<a href={href} class:list={[base, styles]} rel={rel} target={target}>
+  <slot />
+</a>

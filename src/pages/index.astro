@@ -1,8 +1,43 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Button from '../components/Button.astro';
+// import EmailSignup from '../components/EmailSignup.astro';
 ---
-<BaseLayout title="The Vine Club">
-  <section class="max-w-6xl mx-auto px-6 py-24">
-    <h1 class="font-serif text-5xl">Hello, world.</h1>
+<BaseLayout title="The Vine Club" description="Where women grow together. A community and mastermind for women building real businesses.">
+  <Hero />
+
+  <section class="max-w-3xl mx-auto px-6 py-24 text-center">
+    <Eyebrow>The Membership</Eyebrow>
+    <h2 class="font-serif italic text-3xl md:text-4xl leading-snug mt-5 mb-5">
+      A curated community built to make your business feel <em>lighter</em> and your next steps <em>clearer.</em>
+    </h2>
+    <p class="text-neutral-700 leading-relaxed mb-7">
+      Inside The Vine Club, you'll find clarity, connection, and the kind of momentum you don't get from surface-level networking or awkward elevator pitches.
+    </p>
+    <Button href="/membership" variant="outline">Learn more</Button>
+  </section>
+
+  <section class="max-w-3xl mx-auto px-6 py-24 text-center border-t border-neutral-100">
+    <Eyebrow>The Mastermind</Eyebrow>
+    <h2 class="font-serif italic text-3xl md:text-4xl leading-snug mt-5 mb-5">
+      The Vine Masters is on fire right now, and you can join in the next round.
+    </h2>
+    <p class="text-neutral-700 leading-relaxed mb-7">
+      If you've been feeling FOMO, it's your chance to get yourself in the room.
+    </p>
+    <Button href="/mastermind" variant="outline">Apply</Button>
+  </section>
+
+  <section class="max-w-3xl mx-auto px-6 py-24 text-center border-t border-neutral-100">
+    <Eyebrow>Newsletter</Eyebrow>
+    <h2 class="font-serif text-3xl md:text-4xl leading-snug mt-5 mb-5">
+      Want first dibs on events, retreats, and membership updates?
+    </h2>
+    <p class="text-neutral-700 leading-relaxed mb-7">
+      Consider this your official invitation to stay connected. We only send emails you'll love to see in your inbox.
+    </p>
+    <p class="text-quiet text-sm">[ email signup — Task 12 ]</p>
   </section>
 </BaseLayout>

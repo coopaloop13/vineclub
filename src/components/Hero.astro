@@ -1,0 +1,22 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Button from './Button.astro';
+---
+<section class="grid md:grid-cols-[1.05fr_0.95fr] min-h-[480px] border-b border-neutral-100">
+  <div class="px-8 md:px-14 py-20 flex flex-col justify-center">
+    <Eyebrow>The Vine Club</Eyebrow>
+    <h1 class="font-serif text-5xl md:text-6xl leading-[1.04] tracking-tight mt-6 mb-7">
+      where women <em class="italic">grow together</em>
+    </h1>
+    <p class="text-[17px] leading-[1.65] text-neutral-700 max-w-md mb-9">
+      Thoughtfully crafted events and experiences that help you build your business in the right room.
+    </p>
+    <div class="flex flex-wrap gap-3.5">
+      <Button href="/membership">Become a member</Button>
+      <Button href="/mastermind" variant="outline">Our mastermind</Button>
+    </div>
+  </div>
+  <div class="bg-sand min-h-[300px] md:min-h-0 flex items-end justify-start p-8">
+    <span class="text-white/60 text-[11px] tracking-[0.18em] uppercase">[ hero photo — replace public/images/hero.jpg ]</span>
+  </div>
+</section>
