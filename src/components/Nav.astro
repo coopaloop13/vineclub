@@ -1,0 +1,30 @@
+---
+import { navLinks } from '../lib/nav-links';
+const path = Astro.url.pathname;
+---
+<header class="border-b border-neutral-100">
+  <nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-6">
+    <a href="/" class="font-serif italic text-[22px] font-medium">the vine club</a>
+    <ul class="hidden md:flex gap-7 text-[12px] uppercase tracking-[0.14em]">
+      {navLinks.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class:list={[
+              'hover:text-quiet transition-colors',
+              path.startsWith(href) ? 'text-ink' : 'text-ink/80',
+            ]}
+          >{label}</a>
+        </li>
+      ))}
+    </ul>
+    <details class="md:hidden relative">
+      <summary class="list-none cursor-pointer text-[12px] uppercase tracking-[0.14em]">Menu</summary>
+      <ul class="absolute right-0 mt-3 bg-white border border-neutral-100 shadow-lg py-3 min-w-[180px] z-10">
+        {navLinks.map(({ href, label }) => (
+          <li><a href={href} class="block px-4 py-2 text-[12px] uppercase tracking-[0.14em]">{label}</a></li>
+        ))}
+      </ul>
+    </details>
+  </nav>
+</header>
